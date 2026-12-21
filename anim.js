@@ -23,6 +23,12 @@
     nav.insertBefore(pill, nav.firstChild);
     var cur = null, locked = false, lockY = null, settle = 0;
 
+    var fade = function () {
+      var more = nav.scrollWidth - nav.clientWidth > 2 && nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 2;
+      nav.classList.toggle('fade-r', more);
+    };
+    nav.addEventListener('scroll', fade, { passive: true });
+
     setCur = function (a, instant) {
       if (a === cur && !instant) return;
       links.forEach(function (l) { l.classList.toggle('is-cur', l === a); });
@@ -34,6 +40,11 @@
       pill.style.transform = 'translateX(' + a.offsetLeft + 'px)';
       if (fresh) { void pill.offsetWidth; pill.style.transition = ''; }
       pill.classList.add('on');
+      var l = a.offsetLeft, r = l + a.offsetWidth;          // на телефоне подвозим текущий пункт в видимую область
+      if (nav.scrollWidth > nav.clientWidth && (l < nav.scrollLeft + 8 || r > nav.scrollLeft + nav.clientWidth - 8)) {
+        nav.scrollTo({ left: Math.max(0, l - 24), behavior: instant ? 'auto' : 'smooth' });
+      }
+      fade();
     };
 
     var pageLink = null;
@@ -93,7 +104,8 @@
       });
       onScroll();
     }
-    relayout = function () { setCur(cur, true); };
+    relayout = function () { setCur(cur, true); fade(); };
+    fade();
   }
   var rz = 0;
   addEventListener('resize', function () {
@@ -102,6 +114,32 @@
   }, { passive: true });
   addEventListener('load', function () { setHdr(); relayout(); });
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setHdr(); relayout(); });
+
+  /* ---------- FAQ: вопросы раскрываются по одному клику ---------- */
+  [].forEach.call(d.querySelectorAll('.faq > div'), function (qa, i) {
+    var dt = qa.querySelector('dt'), dd = qa.querySelector('dd');
+    if (!dt || !dd) return;
+    qa.classList.add('qa');
+    var btn = d.createElement('button'), label = d.createElement('span');
+    btn.type = 'button';
+    btn.className = 'q';
+    dd.id = 'faq-a' + i;
+    btn.setAttribute('aria-controls', dd.id);
+    label.textContent = dt.textContent;
+    btn.appendChild(label);
+    btn.insertAdjacentHTML('beforeend', '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron"/></svg>');
+    dt.textContent = '';
+    dt.appendChild(btn);
+    var inner = d.createElement('div'), p = d.createElement('p');
+    inner.className = 'qa-in';
+    p.textContent = dd.textContent.trim();
+    inner.appendChild(p);
+    dd.textContent = '';
+    dd.appendChild(inner);
+    var set = function (open) { qa.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+    set(i === 0);
+    btn.addEventListener('click', function () { set(!qa.classList.contains('open')); });
+  });
 
   /* ---------- «Сейчас работаем»: график 8:00–18:00 по Москве ---------- */
   var now = d.getElementById('now'), nowText = d.getElementById('now-text');
@@ -139,12 +177,17 @@
     p.classList.add('r-pre');
     [].forEach.call(p.querySelectorAll('h1, h2'), function (h) { h.classList.add('rw'); delay(h, 60); });
     var n = 0;
-    [].forEach.call(p.querySelectorAll(':scope > p, :scope > .pills, :scope > .offer-head .pill, :scope > dl'), function (el) {
-      el.classList.add('rc'); delay(el, 140 + (n++) * 70);
+    [].forEach.call(p.querySelectorAll('p, .facts > li, .strip > li, .grid tbody tr, .faq > div, .offer-head .pill, nav.pills, .split-head .pills'), function (el) {
+      if (el.closest('dd')) return;
+      el.classList.add('rc');
+      if (el.matches('.strip > li')) {
+        delay(el, 120 + [].indexOf.call(el.parentNode.children, el) * 75);
+      } else if (el.matches('.grid tbody tr')) {
+        delay(el, 150 + Math.min([].indexOf.call(el.parentNode.children, el), 7) * 55);
+      } else {
+        delay(el, 130 + Math.min(n++, 8) * 65);
+      }
     });
-    [].forEach.call(p.querySelectorAll('.strip > li'), function (el, i) { el.classList.add('rc'); delay(el, 120 + i * 75); });
-    [].forEach.call(p.querySelectorAll('.grid tbody tr'), function (el, i) { el.classList.add('rc'); delay(el, 150 + Math.min(i, 7) * 55); });
-    [].forEach.call(p.querySelectorAll('.faq > div'), function (el, i) { el.classList.add('rc'); delay(el, 130 + i * 70); });
   });
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
