@@ -1,0 +1,75 @@
+/* Новогодняя тема «Братьев Панферовых».
+   Всё живёт под html.ny, который включает newyear.js (с 1 декабря по 14 января).
+   Убрать совсем: удалить подключение newyear.css и newyear.js в index.html и catalog.html. */
+
+html.ny{--ny-red:#C23B2E;--ny-red-d:#8A2A20;--ny-red-s:#F8E4E0;--ny-gold:#E6B24A;--ny-ice:#D6E6EF;--ny-night:#1B3824}
+
+/* ---------- гирлянда под шапкой ---------- */
+.ny-garland{position:absolute;left:0;right:0;top:100%;height:40px;overflow:hidden;pointer-events:none;opacity:1;transition:opacity .45s ease,transform .6s var(--ease);animation:ny-hang 1.1s var(--ease) .45s backwards}
+html.ny-seen .ny-garland{animation:fade-in .5s ease backwards}
+html.ny-scrolled .ny-garland{opacity:0;transform:translateY(-12px)}
+.ny-garland svg{display:block}
+.ny-garland .wire{fill:none;stroke:#2B4A33;stroke-width:1.4;stroke-linecap:round}
+.ny-garland .cap{fill:#2B4A33}
+.ny-garland .glass{fill:var(--c);animation:ny-glow 2.6s ease-in-out var(--t) infinite}
+.ny-garland .halo{fill:var(--c);opacity:0;animation:ny-halo 2.6s ease-in-out var(--t) infinite}
+html.ny .gl{fill:#fff;opacity:.7}
+@keyframes ny-hang{from{opacity:0;transform:translateY(-16px)}}
+@keyframes ny-glow{0%,100%{opacity:.62}50%{opacity:1}}
+@keyframes ny-halo{0%,100%{opacity:0}50%{opacity:.34}}
+
+/* ---------- снег ---------- */
+.ny-snow{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
+
+/* ---------- колпак на логотипе ---------- */
+.ny-mk{position:relative;display:inline-flex;flex:none;transition:transform .6s var(--ease)}
+html.ny .brand:hover .mark{transform:none}
+html.ny .brand:hover .ny-mk{transform:rotate(-10deg) scale(1.08)}
+.ny-hat{position:absolute;left:8px;top:-11px;width:24px;height:20px;transform:rotate(12deg);transform-origin:20% 90%;pointer-events:none;overflow:visible}
+
+/* ---------- отсчёт до Нового года ---------- */
+.now-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ny-count{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 13px 0 10px;border-radius:15px;background:var(--ny-red-s);color:var(--ny-red-d);font-size:13px;font-weight:600;animation:pop .7s var(--ease) .95s both}
+.ny-count[hidden]{display:none}
+.ny-count .ic{width:17px;height:17px;flex:none;animation:ny-spin 18s linear infinite}
+@keyframes ny-spin{to{transform:rotate(360deg)}}
+
+/* ---------- ночная схема доставки ---------- */
+.ny-deco{animation:fade-in 1.2s ease 1.3s both}
+.ny-deco .fir{fill:#4C9660}
+.ny-deco .trunk{fill:#6B4A32}
+.ny-deco .moon{fill:#F6E3A8}
+.ny-deco .star{fill:#fff;animation:ny-tw 3.2s ease-in-out var(--t) infinite}
+.ny-deco .bulb{fill:var(--c);animation:ny-tw 2.4s ease-in-out var(--t) infinite}
+@keyframes ny-tw{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* ---------- поздравление перед подвалом ---------- */
+.ny-greet{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,290px);gap:16px;align-items:center;min-height:300px;padding:28px 28px 52px;background:var(--ny-night);color:#fff}
+.ny-greet-text{position:relative;z-index:2}
+.ny-greet h2{max-width:15ch;font-size:clamp(28px,3.6vw,40px);line-height:1.08;letter-spacing:-.025em;color:#fff}
+.ny-greet .ny-wish{margin-top:14px;max-width:38ch;font-size:16.5px;line-height:1.6;color:rgba(255,255,255,.84)}
+.ny-greet .ny-sign{margin-top:16px;font-size:15px;font-weight:700;color:var(--ny-gold)}
+.ny-hill{position:absolute;left:0;bottom:0;width:100%;height:50px;z-index:1}
+.ny-hill path{fill:var(--panel)}
+.ny-tree{position:relative;z-index:2;display:block;width:100%;max-width:290px;height:auto;justify-self:center;align-self:end;margin-bottom:-44px;overflow:visible}
+.ny-tree .tier{stroke-linejoin:round;stroke-width:7}
+.ny-tree .wire{fill:none;stroke:#1B3824;stroke-width:1.6;stroke-linecap:round}
+.ny-tree .glass{fill:var(--c);animation:ny-glow 2.6s ease-in-out var(--t) infinite}
+.ny-tree .halo{fill:var(--c);opacity:0;animation:ny-halo 2.6s ease-in-out var(--t) infinite}
+.ny-tree .star-g{transform-box:fill-box;transform-origin:center;animation:ny-star 3.4s ease-in-out infinite}
+/* звёзды и лес в поздравлении */
+.ny-sky{position:absolute;inset:0;z-index:0;pointer-events:none}
+.ny-sky i{position:absolute;border-radius:50%;background:#fff;animation:ny-tw 3.4s ease-in-out var(--t) infinite}
+.ny-forest{position:absolute;left:36%;bottom:24px;width:34%;max-width:430px;height:auto;z-index:1;pointer-events:none}
+.ny-forest .fir2{fill:#2A6A3F}.ny-forest .fir3{fill:#235A35}.ny-forest .trunk{fill:#1B3824}
+@keyframes ny-star{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(6deg)}}
+
+@media (max-width:760px){
+  .ny-greet{grid-template-columns:1fr;gap:6px;min-height:0;padding:22px 20px 50px}
+  .ny-greet h2{font-size:28px}
+  .ny-tree{max-width:210px;margin-bottom:-44px}
+  .ny-forest{left:0!important;width:100%!important}
+  .ny-hat{left:7px;top:-10px;width:22px;height:18px}
+  .ny-garland{height:34px}
+}
+@media print{.ny-garland,.ny-snow{display:none}}
