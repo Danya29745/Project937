@@ -23,7 +23,8 @@ main.wrap{padding-top:16px;padding-bottom:24px}
 /* panels */
 .panel{background:var(--panel);border-radius:24px;padding:28px;margin:0 0 16px}
 h1{font-size:clamp(26px,4vw,34px);font-weight:700;line-height:1.2;margin:0 0 6px;color:var(--text)}
-h2{font-size:22px;font-weight:700;line-height:1.25;letter-spacing:-.01em;margin:0 0 8px;color:var(--text)}
+h3{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit;color:inherit}
+h2{text-wrap:balance;font-size:22px;font-weight:700;line-height:1.25;letter-spacing:-.01em;margin:0 0 8px;color:var(--text)}
 .lead{color:var(--text2);font-size:16px;max-width:62ch;margin-top:10px}
 .muted{color:var(--text2)}
 
@@ -58,16 +59,16 @@ html:not(.js) .nav a[aria-current="page"]{background:var(--text);color:var(--pan
 .grid .num{text-align:right;font-weight:700;font-size:16px;white-space:nowrap;color:var(--text);width:1%}
 .grid .act{width:1%;text-align:right;padding-right:0}
 .grid td.prod{display:flex;align-items:center;gap:12px;font-weight:700}
-.grid td.prod span.name{color:var(--text)}
+.grid td.prod .name{color:var(--text)}
 .thumb{width:44px;height:44px;border-radius:12px;background:#EBEAE5;object-fit:contain;padding:4px;flex:none}
 .tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:10px;background:var(--chip);color:var(--text2);font-size:12px;font-weight:600;vertical-align:middle}
 
 /* faq */
 .faq{margin:12px 0 0}
-.faq div{padding:16px 0;border-top:1px solid var(--line)}
-.faq div:first-child{border-top:0;padding-top:0}
-.faq dt{font-weight:700;color:var(--text)}
-.faq dd{margin:6px 0 0;color:var(--text2);max-width:70ch}
+.faq>div{padding:16px 0;border-top:1px solid var(--line)}
+.faq>div:first-child{border-top:0;padding-top:0}
+.faq h3{font-weight:700;color:var(--text)}
+.faq .ans{margin:6px 0 0;color:var(--text2);max-width:70ch}
 
 /* contacts */
 .contacts .phones{margin:14px 0 14px;font-size:22px;font-weight:700;line-height:1.5;display:flex;flex-wrap:wrap;gap:6px 24px}
@@ -155,6 +156,7 @@ html:not(.js) .nav a[aria-current="page"]{background:var(--text);color:var(--pan
 .hero-main h1{text-wrap:balance;margin:20px 0 0;font-size:clamp(32px,4.3vw,50px);line-height:1.06;letter-spacing:-.025em}
 .w{display:inline-block;vertical-align:top;overflow:hidden;padding:.1em 0 .14em;margin:-.1em 0 -.14em}
 .w>span{display:inline-block;animation:word 1s var(--ease) both;animation-delay:calc(var(--i)*60ms + 140ms)}
+.hero-main h1 .loc{display:block;color:var(--coral)}
 .hero-main .lead{margin-top:20px;font-size:17px;line-height:1.6;max-width:50ch;animation:up .9s var(--ease) .55s both}
 .hero-main .lead b{color:var(--text);font-weight:700}
 .hero-main .pills{margin-top:28px;gap:10px;animation:up .9s var(--ease) .68s both}
@@ -350,7 +352,7 @@ html.js .r-in .strip .tile-ph img{animation:settle 1s var(--ease) both;animation
 .fi{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;background:var(--green-soft);color:var(--coral);transition:background-color .35s var(--ease),color .35s var(--ease),transform .5s var(--ease)}
 .fi .ic{width:22px;height:22px}
 .facts li:hover .fi{background:var(--coral);color:#fff;transform:rotate(-6deg) scale(1.05)}
-.facts b{display:block;font-size:16px;line-height:1.35;color:var(--text)}
+.facts b,.facts h3{display:block;font-size:16px;font-weight:700;line-height:1.35;color:var(--text)}
 .facts .t{display:block;margin-top:3px;color:var(--text2);max-width:52ch}
 .facts li>div{min-width:0;align-self:center}
 .rows .phones{display:flex;flex-wrap:wrap;gap:2px 22px;margin:0;font-size:22px;font-weight:700;line-height:1.35;letter-spacing:-.01em}
@@ -376,7 +378,7 @@ html.js .r-in .strip .tile-ph img{animation:settle 1s var(--ease) both;animation
   .grid--cat thead th:nth-child(4){width:14%}
   .grid td.prod{display:table-cell}
   .grid td.prod .thumb{display:inline-block;vertical-align:middle;margin-right:12px}
-  .grid td.prod>span{display:inline-block;vertical-align:middle;max-width:calc(100% - 60px)}
+  .grid td.prod>.pname{display:inline-block;vertical-align:middle;max-width:calc(100% - 60px)}
 }
 .grid tbody tr{transition:background-color .3s var(--ease)}
 .thumb{transition:transform .5s var(--ease)}
@@ -385,17 +387,17 @@ html.js .r-in .strip .tile-ph img{animation:settle 1s var(--ease) both;animation
 /* FAQ: аккордеон (кнопки добавляет скрипт; без скрипта всё раскрыто) */
 .faq .qa{padding:0;border-top:1px solid var(--line)}
 .faq .qa:first-child{border-top:0}
-html.js .faq dt{margin:0}
+html.js .faq h3{margin:0}
 .faq .q{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:16px 0;cursor:pointer;font-weight:700;color:var(--text);transition:color .3s var(--ease)}
 .faq .q:hover{color:var(--coral)}
 .faq .q:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
 .faq .q .ic{width:22px;height:22px;flex:none;color:var(--text2);transition:transform .5s var(--ease),color .3s}
 .faq .qa.open .q .ic{transform:rotate(180deg);color:var(--coral)}
 html:not(.js) .faq .qa{padding:16px 0}
-html.js .faq dd{display:grid;grid-template-rows:0fr;margin:0;transition:grid-template-rows .55s var(--ease)}
-html.js .faq .qa.open dd{grid-template-rows:1fr}
-html.js .faq dd>.qa-in{min-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .55s}
-html.js .faq .qa.open dd>.qa-in{opacity:1;visibility:visible;transition:opacity .45s ease .12s,visibility 0s}
+html.js .faq .ans{display:grid;grid-template-rows:0fr;margin:0;transition:grid-template-rows .55s var(--ease)}
+html.js .faq .qa.open .ans{grid-template-rows:1fr}
+html.js .faq .ans>.qa-in{min-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .55s}
+html.js .faq .qa.open .ans>.qa-in{opacity:1;visibility:visible;transition:opacity .45s ease .12s,visibility 0s}
 .faq .qa-in{padding:0;border:0}
 .faq .qa-in p{margin:0 0 16px;color:var(--text2);max-width:70ch}
 

@@ -117,7 +117,7 @@
 
   /* ---------- FAQ: вопросы раскрываются по одному клику ---------- */
   [].forEach.call(d.querySelectorAll('.faq > div'), function (qa, i) {
-    var dt = qa.querySelector('dt'), dd = qa.querySelector('dd');
+    var dt = qa.querySelector('h3'), dd = qa.querySelector('.ans');
     if (!dt || !dd) return;
     qa.classList.add('qa');
     var btn = d.createElement('button'), label = d.createElement('span');
@@ -178,7 +178,7 @@
     [].forEach.call(p.querySelectorAll('h1, h2'), function (h) { h.classList.add('rw'); delay(h, 60); });
     var n = 0;
     [].forEach.call(p.querySelectorAll('p, .facts > li, .strip > li, .grid tbody tr, .faq > div, .offer-head .pill, nav.pills, .split-head .pills'), function (el) {
-      if (el.closest('dd')) return;
+      if (el.closest('.ans')) return;
       el.classList.add('rc');
       if (el.matches('.strip > li')) {
         delay(el, 120 + [].indexOf.call(el.parentNode.children, el) * 75);
